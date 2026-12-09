@@ -1,0 +1,6 @@
+/dist/
+vendor/wechat-publisher/wechat-publisher.yaml
+vendor/agnes/config.json
+vendor/wechat-publisher/scripts/.token_cache*
+__pycache__/
+*.pyc

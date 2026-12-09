@@ -1,0 +1,77 @@
+# wechat-publisher 统一配置示例
+# 复制为 skill 根目录下的 wechat-publisher.yaml。
+# 注意:真实文件包含密钥,已被 .gitignore 忽略,不要提交。
+
+default: main
+
+# 禁用词(可选):标题、摘要、作者、正文和生图 prompt 里出现任何一个就拒发,大小写不敏感。
+# 适合放不想公开的用户名、公司名、内部项目名;本机路径里的用户名也会被查到。
+# 写法: list 或逗号分隔字符串。只写在本地这份配置里,不要写进入库的文件。
+forbidden_terms: []
+
+accounts:
+  main:
+    name: "我的主公众号"
+    app_id: "wx1234567890abcdef"
+    app_secret: "your_app_secret_here"
+    author: "你的署名"
+    theme: "refined-blue"
+    image_style: "hand-drawn-blue"
+    newspic_image_style: "infographic-warm"
+    # voice 只写取舍原则(写什么、不写什么、怎么判断),不写要插进正文的口头禅或句子。
+    # 这里出现的任何词都只是描述,不是插入指令;冲突时以 SKILL.md「账号与人格」为准。
+    # 冷读审校(SKILL.md 3.5c)不读这个字段,用 SKILL.md 阶段三「写作风格」里的账号原文。
+    # assets/voices/<account>/samples.md 有本人写的样本时,以样本为准。
+    voice: |
+      独立开发者，专注 AI 与效率工具。
+      热情来自具体判断和读者能用上的东西，不靠感叹和口头禅；
+      类比只用在难懂的地方，喻体贴合读者经验、不重复；口语感来自短动词和自然衔接。
+    sync_platforms: [zhihu, juejin, csdn]
+
+  tech:
+    name: "技术博客号"
+    app_id: "wx0987654321fedcba"
+    app_secret: "another_app_secret"
+    author: "技术团队"
+    theme: "minimal-mono"
+    image_style: "marker-lime"
+    newspic_image_style: "infographic-blue"
+    voice: |
+      技术团队，持续输出工程实践。
+      冷静，吐槽对准具体对象；不用感叹号；命令和版本号只在说明问题时出现，不当装饰；结尾形式不固定。
+
+image_generation:
+  # baoyu-image-gen / baoyu-danger-gemini-web / agnes-image
+  # agnes-image 走 ~/.qoder/skills/agnes 的裸 API 封装,不需要 bun;
+  # key 放在该 skill 的 config.json 或环境变量 AGNES_API_KEY。
+  generator: "baoyu-image-gen"
+
+  # baoyu-image-gen / provider=openai
+  openai:
+    api_key: "sk-..."
+    base_url: "https://api.openai.com/v1"
+    image_model: "gpt-image-1"
+
+  # baoyu-image-gen / provider=gemini-proxy
+  gemini_proxy:
+    base_url: "https://generativelanguage.googleapis.com"
+    api_key: "AIza..."
+    image_model: "gemini-2.5-flash"
+
+  # baoyu-danger-gemini-web
+  gemini_web:
+    # data_dir: "/Users/you/Library/Application Support/baoyu-skills/gemini-web"
+    # cookie_path: "/Users/you/Library/Application Support/baoyu-skills/gemini-web/cookies.json"
+    # chrome_profile_dir: "/Users/you/Library/Application Support/baoyu-skills/gemini-web/chrome-profile"
+    # chrome_path: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+
+integrations:
+  # 多平台同步: @wechatsync/cli + Chrome 扩展 MCP token
+  wechatsync_mcp_token: ""
+
+  # 今日头条(--platform toutiao)。走 CDP 直连,不存 cookie 明文,
+  # 登录态保存在下面这个独立的 Chrome profile 里,首次使用需扫码一次。
+  toutiao:
+    profile_dir: "~/Library/Application Support/wechat-publisher/toutiao-profile"
+    # chrome_path: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+    # login_timeout_ms: 180000

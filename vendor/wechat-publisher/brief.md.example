@@ -1,0 +1,48 @@
+---
+# 贴图(newspic)brief 格式示例。尖括号里是占位,换成真实素材;不要照抄说明文字的措辞。
+# 图文(news)的 brief 不用这个文件,字段以 SKILL.md 阶段一的 YAML 模板为准(唯一真源)。
+# 说明都写在这段 front matter 的 # 注释里:注释不会被发布,正文两个小节会。
+#
+# 用法(完整流程见 references/newspic-mode.md):
+#   1. python3 scripts/newspic_build.py brief.md
+#      → card_plan.json;要点的 lint 命中写在每张卡的 warnings 里,生图前先看,有命中先改要点
+#   2. 按 card_plan.json 每张卡的 prompt 用 scripts/generate_image.py 生图,存到 ./images/01.png、02.png ...
+#   3. python3 scripts/ai_score.py brief.md --newspic-brief --advisory
+#      → 预检 title、要点和短文本(title 自动从这段 front matter 读)
+#   4. python3 scripts/publish.py --account main --type newspic --brief brief.md
+#
+# 正文小节:
+#   # 要点:每行一条,1./2./3. 或 -/*/+ 都行,每条拆成一张卡;太长的条目会按分隔符切成主文字 + 副文字。
+#     一卡一个具体信息点(数字、命令、产品名、步骤),不写格言,不用否定对照。卡面文字画进图片后改不了。
+#   # 短文本:整节原样作为图片消息的短描述发出去,只放要发布的文字。写这组卡最具体的用法和事实,
+#     不做总结升华,不编经历。不写就留空,发布前由 Claude 根据要点写好填回。
+
+# 必填:贴图的核心主题,帮助 Claude 理解语境
+topic: "<贴图的核心主题>"
+
+# 可选:配图风格。**正常情况下留空**,会走:
+#   账号 newspic_image_style → 全局兜底 infographic-warm(高密度手绘水彩信息图)
+# 换配色:infographic-warm(默认暖黄) | infographic-blue(冷蓝) | infographic-dark(深夜) | infographic-mint(薄荷)
+# 特殊场景:只想要单信息点大字卡而不是信息图,可以写 marker-lime(或 marker-coral / marker-sky / marker-pink / marker-violet)
+# 完整列表见 assets/image-styles/README.md 或 `python3 scripts/wechat_api.py list-image-styles`
+# image_style: infographic-warm
+
+# 可选:卡片数量。不写按要点数,且必须 ≤ 要点数,≤ 20
+card_count: 4
+
+# 可选:贴图标题。写具体对象或事实,不用价值宣告和情绪钩子词
+title: "<贴图标题>"
+
+# 可选:发到哪个账号。不写用 --account 或 wechat-publisher.yaml 的 default
+account: main
+---
+
+# 要点
+
+1. <一个功能或事实 + 一个数字、命令或版本号>
+2. <一个操作步骤:在哪里做什么,做完看到什么>
+3. <一个具体的限制或坑:什么条件下会出什么问题>
+4. <一个可核对的对比或数据,带来源>
+
+# 短文本
+

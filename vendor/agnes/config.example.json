@@ -1,0 +1,7 @@
+{
+  "api_key": "sk-REPLACE_WITH_YOUR_KEY",
+  "base_url": "https://apihub.agnes-ai.com/v1",
+  "image_model": "agnes-image-2.5-flash",
+  "video_model": "agnes-video-2.5-flash",
+  "timeout": 360
+}
